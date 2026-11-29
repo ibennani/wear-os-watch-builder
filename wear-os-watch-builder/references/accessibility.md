@@ -89,17 +89,27 @@ watch face, TalkBack cannot read your drawing - it can only read texts you attac
 </ScreenReader>
 ```
 
-- Every group- and part-based element (`PartText`, `PartImage`, `PartDraw`, `Group`,
-  `ComplicationSlot`) can have **one** `<ScreenReader>`. Introduced in Wear OS 4. **(documented)**
+- Group- and part-based elements (`PartText`, `PartImage`, `PartDraw`, `Group`,
+  `ComplicationSlot`) can have **one** `<ScreenReader>` (Wear OS 4+). **(documented)**
+- **Put it on parts, not on big groups.** On the test watch, texts on parts with tight
+  bounds were exposed to TalkBack; texts on full-screen (450 x 450) `Group` elements were
+  **not**. **(tested)** If several drawn parts belong together (date + week, digits of the
+  time), put one invisible `PartDraw` (transparent rectangle) over them and give *it* the
+  `<ScreenReader>`.
 - `stringId` is required. Use the **name of a string resource** in `res/values/strings.xml`
-  so the text can be translated: **(to verify: exact placeholder syntax)**
+  so the text can be translated. Plain `%s` placeholders are filled in order; add
+  `formatted="false"` so aapt2 accepts several of them: **(tested)**
 
   ```xml
   <!-- res/values/strings.xml -->
-  <string name="sr_steps">%1$s steps of %2$s</string>
+  <string name="sr_steps" formatted="false">%s steps of %s%s</string>
   <!-- res/values-sv/strings.xml -->
-  <string name="sr_steps">%1$s steg av %2$s</string>
+  <string name="sr_steps" formatted="false">%s steg av %s%s</string>
   ```
+- The `stringId` itself cannot be an expression. To say something completely different in
+  some cases (e.g. "weather unavailable"), use a `<Condition>` with two parts, each with
+  its own `<ScreenReader>`; for small additions use a parameter like
+  `([STEP_COUNT] >= [STEP_GOAL] ? ", goal reached" : "")`. **(tested)**
 - `<Parameter expression="…"/>` fills in live values, in order. The same expressions as
   everywhere else work (data sources, math, `? :`).
 - Put the `<ScreenReader>` **inside** the element it describes, next to `<Launch>`,
@@ -119,8 +129,11 @@ watch face, TalkBack cannot read your drawing - it can only read texts you attac
 
 - **Group related values into one text.** The date and the week number are one thing to
   hear. The time is one thing. Each separate focus costs the user one swipe.
-- **Fixed-width digits / digit-by-digit drawing**: put all digit parts in one `<Group>`,
-  give the Group the `<ScreenReader>`, and give the single digits none.
+- **Value and action in one focus.** If a value can be tapped, put the screen reader text
+  on the tap area and say both: *"6 482 steps of 10 000, opens steps view"*. Otherwise the
+  user hears the value and the tap area as two separate stops. **(tested)**
+- **Fixed-width digits / digit-by-digit drawing**: give the digits no `<ScreenReader>` and
+  put one text for the whole time on an invisible part (or the tap area) covering them.
 - **Information shown with color** must be said in words (part 5).
 - **Weather codes**: map every `[WEATHER.CONDITION]` value to words, including "unknown"
   and the case `[WEATHER.IS_AVAILABLE] == 0` ("weather not available").
@@ -139,6 +152,8 @@ progress rings that repeat a number, and helper elements (for example invisible
 `Reference` parts) should give TalkBack nothing to read. WFF has no "hidden from screen
 reader" attribute; an element **without** `<ScreenReader>` is not announced. **(to verify)**
 
+Parts without `<ScreenReader>` were not exposed on the test watch. **(tested)**
+
 Convention in this skill: give silent-on-purpose parts a `name` starting with `decor`
 (e.g. `name="decor_bezel"`). This also works for a whole `Group` (e.g. `decor_seconds`
 when the seconds are drawn but the time is read without them). The automatic check
@@ -150,8 +165,9 @@ areas, silent decoration and English and Swedish strings.
 
 **Reading order** should follow how a sighted person reads: top to bottom, left to right,
 most important first. For a typical face: date -> time -> main value (steps) -> small
-values (battery, heart rate) -> weather. TalkBack's order on a watch face follows the
-element order and/or position. **(to verify)** Keep the XML in reading order to be safe.
+values (battery, heart rate) -> weather. Keep the XML in reading order. On the test watch
+the accessibility tree did **not** simply follow the XML order (Samsung's system seems to
+sort the items itself), so check the spoken order with TalkBack. **(to verify)**
 
 ---
 
@@ -284,11 +300,21 @@ Two ways:
    adb shell settings get secure enabled_accessibility_services   # save this value!
    adb shell settings get secure accessibility_enabled
    ```
-   The TalkBack service name differs between watches (Samsung and Google ship different
-   packages). Find it with
-   `adb shell dumpsys accessibility | grep -i -E "talkback|screenreader"` or
-   `adb shell pm list packages | grep -i -E "talkback|screenreader"`. **(to verify)**
-   Restore exactly the saved value when done. Never leave TalkBack on by accident.
+   On the Galaxy Watch (Wear OS 6) the service is
+   `com.google.android.marvin.talkback/.TalkBackService` **(tested)**; on other watches find
+   it with `adb shell dumpsys accessibility | grep -i -E "talkback|screenreader"`.
+   Restore the saved values when done and check with `settings get`. If the saved value
+   was empty, `settings delete secure enabled_accessibility_services` is the way back
+   (`settings put … ""` is refused). Never leave TalkBack on by accident.
+   Expect TalkBack's own welcome screen, and possibly a dialog asking to allow
+   notifications for "Android Accessibility" - leave those to the user.
+
+**See what TalkBack can read, without hearing it**: with the watch face visible,
+`adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml` lists the exposed
+items with their text and bounds (delete the file afterwards). This works even with
+TalkBack off and is the quickest check that every text is there with its values filled
+in. **(tested)** It does not tell you the spoken order; the list may be sorted by the
+watch's own system.
 
 What to check, on the watch face:
 
@@ -383,7 +409,9 @@ Be honest with the user about these limits:
   `ListConfiguration` if the user wants.
 - It **cannot read** system settings like *Remove animations*, *High contrast text* or
   *Bold text*. Offer its own switches instead.
-- There is **no explicit "hide from screen reader"** attribute; leave out `<ScreenReader>`. **(to verify)**
+- There is **no explicit "hide from screen reader"** attribute; leave out `<ScreenReader>`.
+  On the test watch, parts without one were not exposed. **(tested)**
+- The **spoken order** cannot be set explicitly; the watch may sort the items itself.
 - Complications (small data slots filled by other apps) are read with the text the
   providing app gives; you cannot change it, only place the slot sensibly.
 - Samsung's own watch face picker and editor are outside your control.

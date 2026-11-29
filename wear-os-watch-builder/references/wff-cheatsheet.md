@@ -87,20 +87,22 @@ least 48 x 48 dp (see `accessibility.md`, part 4):
 
 ## Screen reader (TalkBack)
 
-Every part and group can carry **one** `<ScreenReader>` with a text that TalkBack reads
-aloud (documented, Wear OS 4+). Without it, TalkBack has nothing useful to say.
+Give every part that carries information **one** `<ScreenReader>` with a text that TalkBack
+reads aloud (tested on Wear OS 6). Without it, TalkBack has nothing useful to say.
 
 ```xml
-<Group x="0" y="130" width="450" height="100" name="Time">
+<PartText x="0" y="175" width="450" height="100" name="Time">
   <ScreenReader stringId="sr_time">
     <Parameter expression="[HOUR_0_23_Z]"/>
     <Parameter expression="[MINUTE_Z]"/>
   </ScreenReader>
-  <!-- the digit PartTexts go here, without their own ScreenReader -->
-</Group>
+  ...
+</PartText>
 ```
-`res/values/strings.xml`: `<string name="sr_time">%1$s:%2$s</string>` (placeholder syntax: to verify).
-Full guide, good wording, tap areas, contrast and testing: **`accessibility.md`**.
+`res/values/strings.xml`: `<string name="sr_time" formatted="false">%s:%s</string>`.
+Put it on **parts** (or an invisible `PartDraw` over several parts), not on full-screen
+`Group`s - those were not exposed on the test watch. If the part can be tapped, say the
+value and the action in one text. Full guide: **`accessibility.md`**.
 
 ## User settings
 

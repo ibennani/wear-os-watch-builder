@@ -10,8 +10,13 @@
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
   <Scene backgroundColor="#ff000000">
 
-    <!-- Date, e.g. "Sun 29 Nov". Hidden in always-on (ambient) mode. -->
+    <!-- Date, e.g. "Sun 29 Nov". Hidden in always-on (ambient) mode.
+         ScreenReader: what TalkBack says for this part, with full names
+         ("Sunday 29 November"). The text is in res/values/strings.xml. -->
     <PartText x="0" y="120" width="450" height="50" name="Date">
+      <ScreenReader stringId="sr_date">
+        <Parameter expression="[DAY_OF_WEEK_F]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_F]"/>
+      </ScreenReader>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Text align="CENTER" ellipsis="FALSE">
         <Font family="roboto_regular" size="38" color="#ffffc83c">
@@ -22,6 +27,9 @@
 
     <!-- Time with seconds, 24h: HH:MM:SS. Visible when the watch is active. -->
     <PartText x="0" y="175" width="450" height="100" name="TimeActive">
+      <ScreenReader stringId="sr_time">
+        <Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/>
+      </ScreenReader>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Text align="CENTER" ellipsis="FALSE">
         <Font family="roboto_bold" size="84" color="#ffffffff">
@@ -30,8 +38,9 @@
       </Text>
     </PartText>
 
-    <!-- Always-on (ambient) mode: grey HH:MM, no seconds, saves battery. -->
-    <PartText x="0" y="175" width="450" height="100" name="TimeAmbient" alpha="0">
+    <!-- Always-on (ambient) mode: grey HH:MM, no seconds, saves battery.
+         Named decor_... : no screen reader text, the time above already has one. -->
+    <PartText x="0" y="175" width="450" height="100" name="decor_TimeAmbient" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255"/>
       <Text align="CENTER" ellipsis="FALSE">
         <Font family="roboto_bold" size="84" color="#ff9e9e9e">
@@ -42,6 +51,9 @@
 
     <!-- Battery level, e.g. "84%". -->
     <PartText x="0" y="290" width="450" height="44" name="Battery">
+      <ScreenReader stringId="sr_battery">
+        <Parameter expression="[BATTERY_PERCENT]"/>
+      </ScreenReader>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Text align="CENTER" ellipsis="FALSE">
         <Font family="roboto_regular" size="32" color="#ffaaaaaa">

@@ -76,6 +76,25 @@ def check_watchface(proj, scale_dp):
             p = parent.get(p)
         return False
 
+    def covered_by_sr_part(el):
+        # an invisible part with a ScreenReader that covers this part counts as its text
+        try:
+            x, y = int(el.get("x")), int(el.get("y"))
+            w, h = int(el.get("width")), int(el.get("height"))
+        except (TypeError, ValueError):
+            return False
+        cx, cy = x + w / 2, y + h / 2
+        for o in root.iter():
+            if o.tag in ("PartDraw", "PartText", "PartImage") and o is not el and has_sr(o):
+                try:
+                    ox, oy = int(o.get("x")), int(o.get("y"))
+                    ow, oh = int(o.get("width")), int(o.get("height"))
+                except (TypeError, ValueError):
+                    continue
+                if ow < 400 and ox <= cx <= ox + ow and oy <= cy <= oy + oh:
+                    return True
+        return False
+
     def is_decor(el):
         # silent on purpose: the element itself or one of its groups is named decor...
         while el is not None:
@@ -95,9 +114,22 @@ def check_watchface(proj, scale_dp):
     digit_parts = [el for el in root.iter("PartText")
                    if digit_re.search(" ".join(p.get("expression", "") for p in el.iter("Parameter")))]
 
+    # 0. screen reader texts on big groups (not exposed on the test watch)
+    for el in root.iter("Group"):
+        if not has_sr(el):
+            continue
+        try:
+            w, h = int(el.get("width")), int(el.get("height"))
+        except (TypeError, ValueError):
+            continue
+        if w >= 400 and h >= 400:
+            must.append(f"{where(el)}: the ScreenReader text is on a full-screen Group ({w} x {h}). "
+                        "On the test watch such texts were not read at all. Move it to a part with tight "
+                        "bounds, e.g. an invisible PartDraw over the drawn text.")
+
     # 1. visible text without a screen reader text
     for el in root.iter("PartText"):
-        if el in digit_parts or has_sr(el) or announced_by_ancestor(el) or is_decor(el):
+        if el in digit_parts or has_sr(el) or announced_by_ancestor(el) or is_decor(el) or covered_by_sr_part(el):
             continue
         should.append(f"{where(el)}: text without a ScreenReader text (and not inside a Group that has one). "
                       "If it carries information, give it one. If it is only a label that is already "
@@ -124,10 +156,10 @@ def check_watchface(proj, scale_dp):
 
     # 3. time or numbers split into single digits
     digit_parts = [e for e in digit_parts if not is_decor(e)]
-    if digit_parts and not all(announced_by_ancestor(e) or has_sr(e) for e in digit_parts):
+    if digit_parts and not all(announced_by_ancestor(e) or has_sr(e) or covered_by_sr_part(e) for e in digit_parts):
         must.append("The time is drawn digit by digit (" + ", ".join(where(e) for e in digit_parts) +
-                    "). TalkBack would read single digits. Put the digits in one <Group> with ONE "
-                    "ScreenReader text for the whole time, and none on the single digits.")
+                    "). TalkBack would read single digits. Give the single digits no ScreenReader and put ONE "
+                    "text for the whole time on an invisible part (or the tap area) covering them.")
 
     # 4. meaning carried by color
     for el in root.iter("Transform"):
