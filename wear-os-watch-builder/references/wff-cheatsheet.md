@@ -84,6 +84,8 @@ Give the same part a `<ScreenReader>` that says what the tap does, and make the 
 least 48 x 48 dp (see `accessibility.md`, part 4):
 - Built-ins: `ALARM`, `HEALTH_HEART_RATE`
 - Any app as `package/activity`, e.g. Samsung timer `com.samsung.android.watch.timer/com.samsung.android.watch.timer.activity.TimerHomeActivity`
+- `Launch` cannot pass values to the app (no URI, no extras): an app opened from the face
+  cannot get, say, the face's step count. The app must read its data itself.
 
 ## Screen reader (TalkBack)
 
