@@ -35,6 +35,17 @@ Lambdas are fine (d8 desugars them), but the template uses plain anonymous class
   `adb shell settings get system font_scale`, `adb shell wm size`, `adb shell wm density`.
 - Always confirm with a screenshot that the top and the bottom element are both visible.
 
+## Accessibility (TalkBack, large text)
+
+Short version - the full list is in `accessibility.md`, part 7:
+- `setContentDescription()` on every tappable view; say the action ("Refresh the position").
+- `setScreenReaderFocusable(true)` on a container to read related texts as one.
+- `setAccessibilityHeading(true)` on section titles; decorative views:
+  `setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO)`.
+- `setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE)` on a status line that changes.
+- Text in **sp**; nothing cut off at `font_scale 2.0`; touch targets at least 48 dp.
+- Check with `scripts/check_accessibility.sh <project>` and a TalkBack test on the watch.
+
 ## Runtime permissions
 
 Ask in code (`requestPermissions`) and handle `onRequestPermissionsResult`. The system dialog

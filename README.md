@@ -30,6 +30,7 @@ No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsun
 - [Example requests](#example-requests)
 - [Using the scripts without Claude](#using-the-scripts-without-claude)
 - [What is in the repository](#what-is-in-the-repository)
+- [Accessibility](#accessibility)
 - [Safety and privacy](#safety-and-privacy)
 - [Limitations](#limitations)
 - [FAQ](#faq)
@@ -74,6 +75,7 @@ existed, building faces with Claude meant running into problems like these, one 
 | Cut-off app screens | Watches often use large text; buttons ended up off-screen | App template scrolls and shrinks long text to fit |
 | Signing and updates | Android refuses unsigned apps and updates with another key | Creates one private key and signs everything with it |
 | Losing the watch | Wireless debugging switched off when the watch slept | Tells you to keep the watch charging and awake (see below) |
+| Silent for blind users | A watch face without screen reader texts says nothing in TalkBack; digit-by-digit drawing is read as single digits | Adds screen reader texts by default, checks every build and warns you before anything hard to use is built |
 
 In short: **with this skill you get the right format the first time**, and Claude checks
 the result on the real watch instead of guessing.
@@ -307,6 +309,8 @@ wear-os-watch-builder/            the skill (copy this folder)
 │   ├── make_keystore.sh          creates your private signing key
 │   ├── new_project.sh            starts a project from a template
 │   ├── validate_watchface.sh     checks watchface.xml against Google's schema
+│   ├── check_accessibility.sh    finds screen reader, contrast and tap-area problems
+│   ├── a11y_check.py             (the checker itself, used by check_accessibility.sh)
 │   ├── patch_wff_xsd.sh          makes Google's schema work with xmllint
 │   ├── build_watchface.sh        builds a watch face APK
 │   ├── build_app.sh              builds an app APK (javac + d8, no Gradle)
@@ -317,6 +321,7 @@ wear-os-watch-builder/            the skill (copy this folder)
 │   ├── watchface-digital/        24h digital watch face (WFF v4)
 │   └── app-location/             "where am I" app (Java, English + Swedish)
 └── references/
+    ├── accessibility.md          screen readers, contrast, tap areas, testing, WCAG
     ├── wff-cheatsheet.md         watch face tips, tested on a real watch
     ├── app-cheatsheet.md         app tips: layout, permissions, location
     ├── watch-connection.md       developer options, pairing, connecting
@@ -324,6 +329,31 @@ wear-os-watch-builder/            the skill (copy this folder)
 docs/images/                      pictures for this README
 .claude-plugin/                   makes the repo installable as a Claude Code plugin
 ```
+
+## Accessibility
+
+Everything this skill builds should also work for people who use the **TalkBack** screen
+reader, very large text, or who cannot tell some colors apart - **without changing how it
+looks** for anyone else.
+
+What Claude does, every time:
+
+1. **Checks the design** while you look at the preview: color as the only signal, low
+   contrast, small or crowded tap areas, flashing.
+2. **Warns and asks** if something would be hard to use for some people. You get a plain
+   explanation, a fix that keeps the look, and the choice: fix it, do it another way, or
+   keep it and note it as a known limitation. Claude never decides silently and never
+   refuses - it is your watch.
+3. **Adds screen reader texts** to the time, date and every value, describes what each tap
+   area does ("Steps, opens the step view") and keeps decoration silent.
+4. **Runs an automatic check** after the build:
+   `scripts/check_accessibility.sh <project>` (MUST FIX / SHOULD CHECK / GOOD TO KNOW).
+5. **Offers a TalkBack test** on the watch, and only changes the watch's accessibility
+   settings if you say yes - and restores them afterwards.
+
+You do not need to know anything about accessibility to use this. If you do (WCAG,
+EN 301 549), [references/accessibility.md](wear-os-watch-builder/references/accessibility.md)
+has the full guide, a checklist and a mapping to the requirements.
 
 ## Safety and privacy
 
