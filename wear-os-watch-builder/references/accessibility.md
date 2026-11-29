@@ -309,12 +309,25 @@ Two ways:
    Expect TalkBack's own welcome screen, and possibly a dialog asking to allow
    notifications for "Android Accessibility" - leave those to the user.
 
+   **What adb can and cannot do here (tested on Galaxy Watch, Wear OS 6):** an injected
+   `adb shell input swipe` is not taken as a TalkBack gesture - it opened the
+   notification panel instead of moving focus - and D-pad key events did not move the
+   focus either. Logcat shows that text-to-speech runs, but not the spoken text. So adb
+   can switch TalkBack on and off, but **the spoken order and wording must be checked by
+   a person listening** (option 1). Say so to the user rather than claiming it was
+   tested.
+
 **See what TalkBack can read, without hearing it**: with the watch face visible,
 `adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml` lists the exposed
 items with their text and bounds (delete the file afterwards). This works even with
 TalkBack off and is the quickest check that every text is there with its values filled
 in. **(tested)** It does not tell you the spoken order; the list may be sorted by the
 watch's own system.
+
+**Testing another language**: `cmd locale set-app-locales <package> --locales en-US` did
+**not** change the language of a watch face - the face is drawn by the system's watch face
+runtime, which uses the system language. **(tested)** To test another language, the user
+changes the watch's language (and changes it back), or you check the strings files by hand.
 
 What to check, on the watch face:
 
