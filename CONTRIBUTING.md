@@ -22,6 +22,9 @@ Wear OS versions and non-Samsung watches are especially welcome.
   structure as the existing templates and make sure `scripts/build_watchface.sh` or
   `scripts/build_app.sh` builds it without errors.
 - **Translate** the app template texts (`res/values-xx/strings.xml`).
+- **Test with TalkBack** and report what you hear, or improve `references/accessibility.md`.
+  Anything marked *(to verify)* there is especially welcome. Run
+  `scripts/check_accessibility.sh` on your project before a pull request.
 
 ## Pull requests
 

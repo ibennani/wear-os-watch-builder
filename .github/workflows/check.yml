@@ -64,3 +64,8 @@ jobs:
           $s/new_project.sh app "$RUNNER_TEMP/app" "CI App" com.example.ciapp
           $s/build_app.sh "$RUNNER_TEMP/app"
           ls -l "$RUNNER_TEMP"/app/build/*.apk
+      - name: Accessibility check (report only)
+        run: |
+          s=wear-os-watch-builder/scripts
+          $s/check_accessibility.sh "$RUNNER_TEMP/face"
+          $s/check_accessibility.sh "$RUNNER_TEMP/app"

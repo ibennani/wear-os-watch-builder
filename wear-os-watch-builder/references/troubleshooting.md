@@ -19,3 +19,8 @@
 | `connect_watch.sh` finds nothing | Same Wi-Fi? Wireless debugging still on? Paired? Try `adb connect <ip:port>` from the watch screen. |
 | Pairing code rejected | It expired; tap Pair new device again and run the pair command immediately. |
 | Screenshot is black | The watch screen was off. Tap the watch and try again. |
+| TalkBack reads nothing on the watch face | No `<ScreenReader>` texts. See `accessibility.md`, part 2. |
+| TalkBack reads the time digit by digit | The digits are separate parts. Put them in one `<Group>` with one `<ScreenReader>`. |
+| TalkBack stops on empty or "unlabelled" items | A part has an empty or meaningless screen reader text. Remove it from decoration. |
+| TalkBack reads a text id instead of the text | The `stringId` is missing from `res/values/strings.xml`. `check_accessibility.sh` lists these. |
+| Stuck with TalkBack on | Double-tap to activate, swipe to move. Turn it off in Settings > Accessibility, or restore the saved `enabled_accessibility_services` value with adb. |

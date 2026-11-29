@@ -79,9 +79,28 @@ Give an element `alpha="0"` plus a Variant with `value="255"` to show it **only*
 
 ## Taps (tested)
 
-Put a `<Launch target="…"/>` inside a part (in `PartDraw`, **before** the shape) to open something when tapped:
+Put a `<Launch target="…"/>` inside a part (in `PartDraw`, **before** the shape) to open something when tapped.
+Give the same part a `<ScreenReader>` that says what the tap does, and make the area at
+least 48 x 48 dp (see `accessibility.md`, part 4):
 - Built-ins: `ALARM`, `HEALTH_HEART_RATE`
 - Any app as `package/activity`, e.g. Samsung timer `com.samsung.android.watch.timer/com.samsung.android.watch.timer.activity.TimerHomeActivity`
+
+## Screen reader (TalkBack)
+
+Every part and group can carry **one** `<ScreenReader>` with a text that TalkBack reads
+aloud (documented, Wear OS 4+). Without it, TalkBack has nothing useful to say.
+
+```xml
+<Group x="0" y="130" width="450" height="100" name="Time">
+  <ScreenReader stringId="sr_time">
+    <Parameter expression="[HOUR_0_23_Z]"/>
+    <Parameter expression="[MINUTE_Z]"/>
+  </ScreenReader>
+  <!-- the digit PartTexts go here, without their own ScreenReader -->
+</Group>
+```
+`res/values/strings.xml`: `<string name="sr_time">%1$s:%2$s</string>` (placeholder syntax: to verify).
+Full guide, good wording, tap areas, contrast and testing: **`accessibility.md`**.
 
 ## User settings
 
@@ -95,5 +114,6 @@ Put a `<Launch target="…"/>` inside a part (in `PartDraw`, **before** the shap
 ## Debugging
 
 - Validate first: `scripts/validate_watchface.sh <project>`.
+- Accessibility: `scripts/check_accessibility.sh <project>`.
 - Show values on screen with a temporary `PartText`, then take a screenshot (`scripts/screenshot.sh`).
 - `adb logcat | grep -i -E "watchface|wff|GradientUtil"` shows render errors.

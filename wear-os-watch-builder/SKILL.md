@@ -42,6 +42,13 @@ render a mock-up PNG with Python/PIL (black circle 450x450, the texts in the pla
 fonts and colors) and show it. Changing a picture is faster than rebuilding and
 reinstalling. Ask about language, 12/24 h, colors and what must be readable at a glance.
 
+**Check the design for accessibility at the same time** (read `references/accessibility.md`,
+part 1): meaning shown only by color, low contrast, tiny or crowded tap areas, digit-by-digit
+time, flashing or large motion. If you find something, **warn and ask**: say in plain words
+who it affects, offer a fix that keeps the look, and let the user choose (fix / another way /
+keep it and document it). Never decide silently and never refuse. Many users have never
+thought about accessibility - explain briefly, without lecturing.
+
 ### 3. Create the project
 
 ```bash
@@ -54,10 +61,15 @@ Package names: lowercase, dotted, unique per project.
 
 - Watch face: edit `res/raw/watchface.xml`. Read `references/wff-cheatsheet.md` first
   (coordinates, time formats, ambient mode, expressions, taps, known pitfalls).
+  **Always** add screen reader texts (`<ScreenReader>`) to the time, the date and every
+  value, describe every tap area, and keep decoration silent - see
+  `references/accessibility.md`, parts 2-4. This does not change the look, so do it
+  without being asked.
   Fonts go in `res/font/` with lowercase names; refer to them as `family="file_name"`.
   Update `res/drawable-nodpi/preview.png` to match the design.
 - App: edit `src/MainActivity.java` and `res/values*/strings.xml`. Read
-  `references/app-cheatsheet.md` (build chain, round-screen layout, large text, permissions).
+  `references/app-cheatsheet.md` (build chain, round-screen layout, large text, permissions)
+  and `references/accessibility.md`, part 7 (TalkBack, large text, rotary input).
 - For every update after the first install, raise `android:versionCode` in `AndroidManifest.xml`.
 
 ### 5. Build
@@ -68,6 +80,15 @@ scripts/build_app.sh ~/watch/whereami
 ```
 Output: `<project>/build/<package>.apk`. Fix any validation error before going on; the
 message names the line and what was expected.
+
+Then run the accessibility check and read the result:
+
+```bash
+scripts/check_accessibility.sh ~/watch/bigclock
+```
+Fix every **MUST FIX** item, or - if the fix would change what the user asked for - tell the
+user and ask (warn and ask). Mention **SHOULD CHECK** items briefly. Write accepted
+limitations into the project notes.
 
 ### 6. Connect to the watch
 
@@ -105,6 +126,11 @@ show a system dialog first; let the user tap Allow (it may need scrolling).
 
 For apps, `adb logcat -d -s WearApp` shows the template's log lines.
 
+**Offer a TalkBack test** at the end of a new design or an accessibility change
+(`references/accessibility.md`, part 8). Ask first: TalkBack changes how the whole watch is
+operated. Either the user turns it on and tells you what they hear, or - after a yes - you
+turn it on with adb, check, and **restore the user's original setting** afterwards.
+
 ### 8. Iterate, then finish
 
 Repeat edit > build > install until the user is happy. At the end, remind the user to turn
@@ -113,6 +139,11 @@ off Wireless debugging.
 ## Rules
 
 - Only change what the user asked for. Show a preview before larger visual changes.
+- Accessibility by default: screen reader texts, silent decoration, described tap areas.
+  When a request would make something hard to use for some people, **warn and ask** -
+  never decide silently, never refuse. See `references/accessibility.md`.
+- Never change the user's accessibility or display settings (TalkBack, font size,
+  animations) without asking, and always restore them afterwards.
 - Never uninstall packages, reboot the watch or touch other apps without asking first.
   Activating a newly installed watch face is fine when the user asked to install it.
 - Never type passwords (Wi-Fi etc.) on the user's behalf.
