@@ -11,7 +11,7 @@ No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsun
 
 ![A watch face and an app made with this skill](docs/images/hero.png)
 
-*The two templates that come with the skill: a 24-hour digital watch face and a "where am I" app. (Previews of the templates.)*
+*The two templates that come with the skill: a 24-hour digital watch face and a "where am I" app. (Previews of the templates.) Want to see what they can grow into? See the [showcase](#showcase-a-more-advanced-watch-face).*
 
 ---
 
@@ -20,6 +20,7 @@ No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsun
 - [What is this?](#what-is-this)
 - [Why this skill?](#why-this-skill)
 - [What can it make?](#what-can-it-make)
+- [Showcase: a more advanced watch face](#showcase-a-more-advanced-watch-face)
 - [How it works](#how-it-works)
 - [What you need](#what-you-need)
 - [Install the skill](#install-the-skill)
@@ -84,6 +85,40 @@ the result on the real watch instead of guessing.
 | **Made with** | Watch Face Format (WFF): XML, no code | One Java file plus texts |
 | **Good for** | Time and date in any style, battery, steps, heart rate, colors that change, always-on mode, tap areas that open apps, user settings | Things a watch face cannot do: GPS position, internet, sensors, buttons, your own logic |
 | **Example in this repo** | `watchface-digital`: date, HH:MM:SS, battery | `app-location`: place name, coordinates, accuracy, refresh button (English + Swedish) |
+
+## Showcase: a more advanced watch face
+
+The templates are simple on purpose. Here is what the skill can grow them into: a watch face
+built step by step with Claude, from plain-language requests, and running every day on a
+Galaxy Watch.
+
+<p align="center">
+  <img src="docs/images/tydlig-face.png" width="300" alt="Watch face with a sky-blue background: Fri 20 Mar, Week 12, 12:21:44, 6,274 steps today, 74% battery, heart rate 77, partly cloudy 6 degrees">
+  &nbsp;&nbsp;
+  <img src="docs/images/tydlig-seconds.gif" width="300" alt="Animation: a glowing seconds ring with a sparkling star at its tip runs once round the edge every minute">
+</p>
+
+**The background follows the sun.** The face works out the sun's height from the date, the
+time and your time zone, and colors the sky to match: night, blue hour, sunrise, golden hour,
+day and dusk. The date, seconds, step count and seconds ring take a pastel shade of the same sky.
+
+![The same watch face at eight times of one day, from a dark indigo night through purple, wine red and copper at sunrise to blue at midday and copper and plum at dusk](docs/images/tydlig-day.png)
+
+What else it does:
+
+- **Seconds ring with a sparkle:** a glowing ring runs once round the edge every minute, with a twinkling star at its tip. At second 0 the full ring fades out while the new one starts.
+- **Raised 3D bezel** with minute marks, and fixed-width digits so the time never jumps sideways.
+- **Steps today** turn white when you reach the step goal you set in Samsung Health.
+- **Battery** with a thin ring and a color from blue (full) to red (low). **Heart rate** is colored by zone.
+- **Weather:** a colored icon (sun, moon, partly cloudy, clouds, rain, sleet, snow, thunder, fog) and the temperature.
+- **Tap areas:** time opens alarms, seconds open the timer, steps open a step app, heart rate starts a measurement, weather opens the weather app.
+- **Settings** in the watch's face editor to hide the seconds, the ring or the sparkle.
+
+Everything is plain Watch Face Format (XML), so it is battery friendly and needs no app running
+in the background.
+
+*The pictures are rendered from the watch face's own design and color tables, with English
+labels, for a day in Stockholm on 20 March. The copy on my watch uses Swedish labels.*
 
 ## How it works
 
