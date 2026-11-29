@@ -1,0 +1,56 @@
+name: Watch compatibility report
+description: Tell us if the skill works on your watch (works or not, both help!)
+title: "[Watch] <model> - Wear OS <version>"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! The skill is only tested on one watch so far, so every report helps.
+  - type: input
+    id: model
+    attributes:
+      label: Watch model
+      description: "Settings > About watch. For example: Samsung Galaxy Watch7 (SM-L310), Pixel Watch 3"
+    validations:
+      required: true
+  - type: input
+    id: wearos
+    attributes:
+      label: Wear OS version
+      description: "Settings > About watch > Software information"
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What did you try?
+      multiple: true
+      options:
+        - Pairing and connecting over Wi-Fi
+        - Watch face from the template
+        - My own watch face
+        - App from the template
+        - My own app
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Everything worked
+        - Partly worked
+        - Did not work
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer
+      description: "For example: Ubuntu 24.04, macOS 15, Windows 11 + WSL, Unraid"
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What happened? Paste any error text. A photo of the watch is welcome.

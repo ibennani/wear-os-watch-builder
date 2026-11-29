@@ -1,0 +1,17 @@
+{
+  "name": "wear-os-watch-builder",
+  "owner": {
+    "name": "Ilias Bennani",
+    "url": "https://github.com/ibennani"
+  },
+  "metadata": {
+    "description": "Build and install Wear OS watch faces and small apps with Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "wear-os-watch-builder",
+      "source": "./",
+      "description": "Describe a Wear OS watch face or small app in plain words; Claude designs, builds and installs it on your watch over Wi-Fi."
+    }
+  ]
+}

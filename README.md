@@ -1,5 +1,10 @@
 # Wear OS Watch Builder
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install-the-skill)
+[![Wear OS 6](https://img.shields.io/badge/Wear%20OS-6-4285F4.svg)](#what-you-need)
+[![Watch Face Format v4](https://img.shields.io/badge/Watch%20Face%20Format-v4-34A853.svg)](https://developer.android.com/training/wearables/wff)
+
 **Describe a watch face or a small app in plain words. Claude designs it, builds it and installs it on your Wear OS watch over Wi-Fi.**
 
 No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsung Galaxy Watch with Wear OS 6.
@@ -28,6 +33,7 @@ No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsun
 - [FAQ](#faq)
 - [See also](#see-also)
 - [Credits and licenses](#credits-and-licenses)
+- [Contributing](#contributing)
 
 ---
 
@@ -110,7 +116,24 @@ Under the hood it uses only Google's official command-line tools (`aapt2`, `d8`,
 
 ## Install the skill
 
-### Claude Code (recommended)
+### Claude Code plugin (recommended, one step)
+
+In Claude Code, run:
+
+```
+/plugin install wear-os-watch-builder --marketplace ibennani/wear-os-watch-builder
+```
+
+On Claude Code versions older than 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add ibennani/wear-os-watch-builder
+/plugin install wear-os-watch-builder@wear-os-watch-builder
+```
+
+You get updates with `/plugin marketplace update`.
+
+### Claude Code (manual copy)
 
 ```bash
 git clone https://github.com/ibennani/wear-os-watch-builder.git
@@ -253,6 +276,7 @@ wear-os-watch-builder/            the skill (copy this folder)
     ├── watch-connection.md       developer options, pairing, connecting
     └── troubleshooting.md        common errors and fixes
 docs/images/                      pictures for this README
+.claude-plugin/                   makes the repo installable as a Claude Code plugin
 ```
 
 ## Safety and privacy
@@ -315,4 +339,15 @@ Other people building for Galaxy Watch with Claude Code:
 - Android SDK tools are downloaded from Google and are covered by the [Android SDK license](https://developer.android.com/studio/terms).
 - Place names in the app template: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (when the Nominatim fallback is used).
 
-Made by Ilias Bennani with Claude. Issues and pull requests are welcome.
+## Contributing
+
+Made something nice with the skill? Tested it on another watch? Please tell us:
+
+- **Show your watch face or app** in [Discussions](https://github.com/ibennani/wear-os-watch-builder/discussions): a photo of the watch and the sentence you gave Claude.
+- **Report what works on your watch** (model, Wear OS version) with the *Watch compatibility report* issue form. This is the most useful help right now.
+- **Found a bug?** Open a *Bug report* issue.
+- New templates, fixes and translations are welcome as pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+If the skill saved you time, a ⭐ helps other people find it.
+
+Made by Ilias Bennani with Claude.

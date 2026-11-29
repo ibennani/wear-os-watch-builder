@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Show what you made / ask a question
+    url: https://github.com/ibennani/wear-os-watch-builder/discussions
+    about: Share your watch faces and apps, or ask how to do something.

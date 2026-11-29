@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as described
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you ask Claude or which script did you run, and what went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text
+      description: Paste the full error message.
+      render: shell
+  - type: input
+    id: watch
+    attributes:
+      label: Watch model and Wear OS version
+  - type: input
+    id: computer
+    attributes:
+      label: Computer OS and Java version
+      description: "For example: Ubuntu 24.04, Java 17"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots of the watch, what you already tried, etc.

@@ -1,0 +1,17 @@
+{
+  "name": "wear-os-watch-builder",
+  "displayName": "Wear OS Watch Builder",
+  "version": "1.0.0",
+  "description": "Describe a Wear OS watch face or small app in plain words; Claude designs, validates, builds and installs it on your watch over Wi-Fi. No Android Studio, no Gradle, no Watch Face Studio.",
+  "author": {
+    "name": "Ilias Bennani",
+    "url": "https://github.com/ibennani"
+  },
+  "homepage": "https://github.com/ibennani/wear-os-watch-builder",
+  "repository": "https://github.com/ibennani/wear-os-watch-builder",
+  "license": "MIT",
+  "keywords": ["wear-os", "galaxy-watch", "watch-face", "watch-face-format", "wff", "smartwatch", "android", "adb", "samsung"],
+  "skills": ["./wear-os-watch-builder"],
+  "documentationUrl": "https://github.com/ibennani/wear-os-watch-builder#readme",
+  "supportUrl": "https://github.com/ibennani/wear-os-watch-builder/issues"
+}
