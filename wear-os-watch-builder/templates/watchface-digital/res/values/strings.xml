@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">__APP_NAME__</string>
+    <!-- Screen reader (TalkBack) texts. %s is filled with the <Parameter> values in order.
+         formatted="false" lets aapt2 accept several %s. Translate in res/values-xx/. -->
+    <string name="sr_date" formatted="false">%s %s %s</string>
+    <string name="sr_time" formatted="false">%s:%s</string>
+    <string name="sr_battery" formatted="false">battery %s percent</string>
 </resources>
