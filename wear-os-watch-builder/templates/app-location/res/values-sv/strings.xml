@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Min plats</string>
+    <string name="searching">Söker GPS …</string>
+    <string name="need_permission">Behöver platsbehörighet</string>
+    <string name="permission_denied">Platsbehörighet nekad</string>
+    <string name="finding_place">Hämtar ort …</string>
+    <string name="no_place">Ort saknas</string>
+    <string name="refresh">Uppdatera</string>
+    <string name="refresh_description">Uppdatera position</string>
+    <string name="source_network">Nätverk</string>
+    <string name="source_fused">Kombinerad</string>
+    <string name="north">N</string>
+    <string name="south">S</string>
+    <string name="east">Ö</string>
+    <string name="west">V</string>
+</resources>

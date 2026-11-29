@@ -1,0 +1,8 @@
+# Build output and secrets must never be committed
+build/
+*.apk
+*.jks
+*.keystore
+password.txt
+.wear-os-builder/
+.DS_Store

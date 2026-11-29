@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Watch Face Format (WFF) watch face: no code, only XML + images. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="__PACKAGE__"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <!-- WFF version 4 needs Wear OS 6 (API 36). For older watches see references/wff-cheatsheet.md -->
+    <uses-sdk android:minSdkVersion="36" android:targetSdkVersion="36" />
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <application
+        android:label="@string/app_name"
+        android:hasCode="false"
+        android:allowBackup="true"
+        android:extractNativeLibs="false">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <property android:name="com.google.wear.watchface.format.version" android:value="4" />
+        <property android:name="com.google.wear.watchface.format.publisher" android:value="wear-os-watch-builder" />
+    </application>
+</manifest>

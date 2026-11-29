@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English texts (default). Swedish versions are in res/values-sv/strings.xml.
+     Add res/values-de/, res/values-fr/ ... for more languages. -->
+<resources>
+    <string name="app_name">__APP_NAME__</string>
+    <string name="title">My location</string>
+    <string name="searching">Searching for GPS…</string>
+    <string name="need_permission">Location permission needed</string>
+    <string name="permission_denied">Location permission denied</string>
+    <string name="finding_place">Finding place…</string>
+    <string name="no_place">No place name</string>
+    <string name="refresh">Refresh</string>
+    <string name="refresh_description">Refresh position</string>
+    <string name="source_network">Network</string>
+    <string name="source_fused">Combined</string>
+    <string name="north">N</string>
+    <string name="south">S</string>
+    <string name="east">E</string>
+    <string name="west">W</string>
+</resources>

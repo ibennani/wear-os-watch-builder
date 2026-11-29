@@ -1,0 +1,20 @@
+# Troubleshooting
+
+| Problem | Cause and fix |
+|---|---|
+| `Android SDK not found` | Run `scripts/setup_sdk.sh`. Set `WOB_HOME` or `ANDROID_SDK_ROOT` if you keep it elsewhere. |
+| `Java 17 or newer is needed` | Install a JDK (e.g. `sudo apt install openjdk-17-jdk-headless`, or `brew install openjdk@17`). |
+| `xmllint is missing` | `sudo apt install libxml2-utils` (Debian/Ubuntu). macOS has it built in. |
+| Schema error `is not a valid value of the atomic type 'xs:integer'` | x/y/width/height must be whole numbers. |
+| Schema error `This element is not expected` | Typo in an element name or element in the wrong place. The message lists what is allowed there. |
+| aapt2: `invalid file name` | Resource file names must be lowercase `a-z 0-9 _` (e.g. `roboto_bold.ttf`, not `Roboto-Bold.ttf`). |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Same package already installed with another signing key. `adb uninstall <package>`, then install again. |
+| `INSTALL_FAILED_VERSION_DOWNGRADE` | Raise `android:versionCode` in the manifest. |
+| `INSTALL_FAILED_OLDER_SDK` | The watch is older than `minSdkVersion`. For watch faces, use a lower WFF version (see wff-cheatsheet.md). |
+| Watch face not in the watch face list | Common on Samsung for sideloaded faces. `scripts/install.sh` activates it directly with a debug broadcast; afterwards it shows among favourites. |
+| Watch face is all black / a color is black | In `extractColorFromColors` every color needs `#`. Check `adb logcat \| grep -i GradientUtil`. |
+| App: bottom of the screen cut off | Large font scale. Use a `ScrollView`, smaller paddings, `setIncludeFontPadding(false)`. |
+| App: location never appears | Permission denied, or indoors with GPS only. The template also listens to network/fused providers. |
+| `connect_watch.sh` finds nothing | Same Wi-Fi? Wireless debugging still on? Paired? Try `adb connect <ip:port>` from the watch screen. |
+| Pairing code rejected | It expired; tap Pair new device again and run the pair command immediately. |
+| Screenshot is black | The watch screen was off. Tap the watch and try again. |

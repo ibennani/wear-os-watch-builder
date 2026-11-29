@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The whole watch face is described in this one file.
+  Canvas: 450 x 450 "pixels", origin (0,0) top-left. The watch scales it to its screen.
+  Fonts: family="roboto_bold" refers to res/font/roboto_bold.ttf.
+  Docs: https://developer.android.com/training/wearables/wff
+-->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <Scene backgroundColor="#ff000000">
+
+    <!-- Date, e.g. "Sun 29 Nov". Hidden in always-on (ambient) mode. -->
+    <PartText x="0" y="120" width="450" height="50" name="Date">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Text align="CENTER" ellipsis="FALSE">
+        <Font family="roboto_regular" size="38" color="#ffffc83c">
+          <Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Time with seconds, 24h: HH:MM:SS. Visible when the watch is active. -->
+    <PartText x="0" y="175" width="450" height="100" name="TimeActive">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Text align="CENTER" ellipsis="FALSE">
+        <Font family="roboto_bold" size="84" color="#ffffffff">
+          <Template>%s:%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/><Parameter expression="[SECOND_Z]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Always-on (ambient) mode: grey HH:MM, no seconds, saves battery. -->
+    <PartText x="0" y="175" width="450" height="100" name="TimeAmbient" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Text align="CENTER" ellipsis="FALSE">
+        <Font family="roboto_bold" size="84" color="#ff9e9e9e">
+          <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Battery level, e.g. "84%". -->
+    <PartText x="0" y="290" width="450" height="44" name="Battery">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Text align="CENTER" ellipsis="FALSE">
+        <Font family="roboto_regular" size="32" color="#ffaaaaaa">
+          <Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>
