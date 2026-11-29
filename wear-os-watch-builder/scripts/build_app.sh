@@ -27,7 +27,8 @@ javac -nowarn -encoding UTF-8 --release 11 -classpath "$ANDROID_JAR" -d "$out/cl
 
 say "Converting to Android bytecode (d8)"
 min_api=$(grep -oE 'minSdkVersion="[0-9]+"' "$proj/AndroidManifest.xml" | grep -oE '[0-9]+' || echo 30)
-"$BT/d8" --release --lib "$ANDROID_JAR" --min-api "$min_api" --output "$out/dex" $(find "$out/classes" -name '*.class')
+mapfile -t classes < <(find "$out/classes" -name '*.class')
+"$BT/d8" --release --lib "$ANDROID_JAR" --min-api "$min_api" --output "$out/dex" "${classes[@]}"
 
 python3 - "$out/unsigned.apk" "$out/dex/classes.dex" <<'PY'
 import sys, zipfile

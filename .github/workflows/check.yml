@@ -1,0 +1,66 @@
+name: Check
+
+# Runs on every push and pull request:
+# 1. ShellCheck on all scripts
+# 2. The Claude Code plugin manifests are valid JSON
+# 3. Both templates are built into signed APKs with the skill's own scripts
+#    (the watch face is first validated against Google's official WFF schema)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck -S warning wear-os-watch-builder/scripts/*.sh
+      - name: Plugin manifests are valid JSON
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+
+  build:
+    name: Build templates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the skill's own folders (not the SDK preinstalled on the runner)
+        run: |
+          echo "WOB_HOME=$RUNNER_TEMP/wob" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$RUNNER_TEMP/wob/sdk" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install xmllint
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+      - name: Cache Android SDK and WFF schemas
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/wob/sdk
+            ${{ runner.temp }}/wob/wff-xsd
+          key: wob-${{ hashFiles('wear-os-watch-builder/scripts/setup_sdk.sh', 'wear-os-watch-builder/scripts/patch_wff_xsd.sh') }}
+      - name: Set up the Android build tools
+        run: wear-os-watch-builder/scripts/setup_sdk.sh
+      - name: Build the watch face template (validates against the WFF schema first)
+        run: |
+          s=wear-os-watch-builder/scripts
+          $s/new_project.sh watchface "$RUNNER_TEMP/face" "CI Face" com.example.ciface
+          $s/build_watchface.sh "$RUNNER_TEMP/face"
+          ls -l "$RUNNER_TEMP"/face/build/*.apk
+      - name: Build the app template
+        run: |
+          s=wear-os-watch-builder/scripts
+          $s/new_project.sh app "$RUNNER_TEMP/app" "CI App" com.example.ciapp
+          $s/build_app.sh "$RUNNER_TEMP/app"
+          ls -l "$RUNNER_TEMP"/app/build/*.apk

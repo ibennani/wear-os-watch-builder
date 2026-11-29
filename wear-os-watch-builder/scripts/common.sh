@@ -25,6 +25,7 @@ KEYSTORE="$KEYSTORE_DIR/release.jks"
 KEY_ALIAS="wearbuilder"
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC2034  # used by scripts that source this file
 SKILL_DIR="$(cd "$SCRIPTS_DIR/.." && pwd)"
 
 say()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }

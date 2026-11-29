@@ -1,5 +1,6 @@
 # Wear OS Watch Builder
 
+[![Check](https://github.com/ibennani/wear-os-watch-builder/actions/workflows/check.yml/badge.svg)](https://github.com/ibennani/wear-os-watch-builder/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install-the-skill)
 [![Wear OS 6](https://img.shields.io/badge/Wear%20OS-6-4285F4.svg)](#what-you-need)
