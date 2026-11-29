@@ -133,6 +133,12 @@ in the background.
 *The pictures are rendered from the watch face's own design and color tables, with English
 labels, for a day in Stockholm on 20 March. The copy on my watch uses Swedish labels.*
 
+**Source code and download:** this watch face is called **Tydlig** and is published, with its
+Steps app, in its own repository:
+**[ibennani/tydlig-accessible-wear-os-watch-face](https://github.com/ibennani/tydlig-accessible-wear-os-watch-face)**
+(English and Swedish, screen reader texts for TalkBack, MIT license). Use it as a worked
+example of what the skill can build, or install it on your own watch.
+
 ## How it works
 
 ```
@@ -399,6 +405,10 @@ Yes. Put the `.ttf` in `res/font/` with a lowercase name (e.g. `my_font.ttf`) an
 Your watch probably uses large text. See the layout section in [app-cheatsheet.md](wear-os-watch-builder/references/app-cheatsheet.md).
 
 ## See also
+
+Made with this skill:
+
+- [ibennani/tydlig-accessible-wear-os-watch-face](https://github.com/ibennani/tydlig-accessible-wear-os-watch-face): *Tydlig*, an accessible watch face whose colors follow the sun, plus a Steps app.
 
 Other people building for Galaxy Watch with Claude Code:
 

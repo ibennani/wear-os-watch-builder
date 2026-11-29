@@ -140,7 +140,13 @@ progress rings that repeat a number, and helper elements (for example invisible
 reader" attribute; an element **without** `<ScreenReader>` is not announced. **(to verify)**
 
 Convention in this skill: give silent-on-purpose parts a `name` starting with `decor`
-(e.g. `name="decor_bezel"`). The automatic check (part 9) then knows it was intended.
+(e.g. `name="decor_bezel"`). This also works for a whole `Group` (e.g. `decor_seconds`
+when the seconds are drawn but the time is read without them). The automatic check
+(part 9) then knows it was intended.
+
+A complete example: [Tydlig](https://github.com/ibennani/tydlig-accessible-wear-os-watch-face)
+(`watchface/res/raw/watchface.xml`) has screen reader texts for every value, described tap
+areas, silent decoration and English and Swedish strings.
 
 **Reading order** should follow how a sighted person reads: top to bottom, left to right,
 most important first. For a typical face: date -> time -> main value (steps) -> small

@@ -77,8 +77,12 @@ def check_watchface(proj, scale_dp):
         return False
 
     def is_decor(el):
-        n = (el.get("name") or "").lower()
-        return n.startswith(DECOR_PREFIXES)
+        # silent on purpose: the element itself or one of its groups is named decor...
+        while el is not None:
+            if (el.get("name") or "").lower().startswith(DECOR_PREFIXES):
+                return True
+            el = parent.get(el)
+        return False
 
     sr_count = sum(1 for _ in root.iter("ScreenReader"))
     if sr_count == 0:
@@ -119,6 +123,7 @@ def check_watchface(proj, scale_dp):
                           "(it can be bigger than the text) if it does not overlap another tap area.")
 
     # 3. time or numbers split into single digits
+    digit_parts = [e for e in digit_parts if not is_decor(e)]
     if digit_parts and not all(announced_by_ancestor(e) or has_sr(e) for e in digit_parts):
         must.append("The time is drawn digit by digit (" + ", ".join(where(e) for e in digit_parts) +
                     "). TalkBack would read single digits. Put the digits in one <Group> with ONE "
