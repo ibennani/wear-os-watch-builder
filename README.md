@@ -2,7 +2,7 @@
 
 **Describe a watch face or a small app in plain words. Claude designs it, builds it and installs it on your Wear OS watch over Wi-Fi.**
 
-No Android Studio. No Gradle. No cable. Tested on a Samsung Galaxy Watch with Wear OS 6.
+No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsung Galaxy Watch with Wear OS 6.
 
 ![A watch face and an app made with this skill](docs/images/hero.png)
 
@@ -13,6 +13,7 @@ No Android Studio. No Gradle. No cable. Tested on a Samsung Galaxy Watch with We
 ## Contents
 
 - [What is this?](#what-is-this)
+- [Why this skill?](#why-this-skill)
 - [What can it make?](#what-can-it-make)
 - [How it works](#how-it-works)
 - [What you need](#what-you-need)
@@ -42,6 +43,32 @@ things for your smartwatch:
 4. Claude takes a **screenshot of the watch** to check that it looks right, and fixes what is off.
 
 Everything Claude does is done with small, readable shell scripts that you can also run yourself.
+
+**You do not need Samsung's Watch Face Studio** (or Android Studio). The skill writes the
+watch face directly in Google's Watch Face Format and builds it with Google's own
+command-line tools. It works fine without any graphical design program.
+
+## Why this skill?
+
+You can ask any AI to "make a watch face", but watch faces and watch apps must be in an
+exact format, and small mistakes give confusing errors or a black screen. Before this skill
+existed, building faces with Claude meant running into problems like these, one at a time:
+
+| Problem we hit | What happened | What the skill does now |
+|---|---|---|
+| Watch Face Studio project files | A hand-made `.wfs` was rejected with *"Invalid project file"*: the file needs a hidden end marker, and one layer pointed to a text style that did not exist | Skips Watch Face Studio entirely and writes the watch face format directly |
+| Wrong XML | Element names, order and attribute types must match Google's schema exactly; decimal coordinates or a time format like `HH` are rejected | Validates every watch face against Google's **official schema** before building |
+| Google's schema will not load | The official schema files use features the common validator (`xmllint`) refuses | Downloads and **patches** them automatically |
+| Black watch face | A color list without `#` silently renders black | Known pitfalls are listed in the cheat sheet Claude reads first |
+| Missing manifest details | A watch face needs `hasCode="false"`, two special properties and matching version numbers; an app needs other settings | Starts every project from a **tested template** with the right structure |
+| Resource names | Font files like `Roboto-Bold.ttf` break the build | Templates use valid names (`roboto_bold.ttf`) |
+| Face does not show up | Samsung's picker hides sideloaded faces | Activates the face directly after install |
+| Cut-off app screens | Watches often use large text; buttons ended up off-screen | App template scrolls and shrinks long text to fit |
+| Signing and updates | Android refuses unsigned apps and updates with another key | Creates one private key and signs everything with it |
+| Losing the watch | Wireless debugging switched off when the watch slept | Tells you to keep the watch charging and awake (see below) |
+
+In short: **with this skill you get the right format the first time**, and Claude checks
+the result on the real watch instead of guessing.
 
 ## What can it make?
 
@@ -119,6 +146,14 @@ so you install the APK yourself with `adb install` (or use Claude Code instead).
 *Simplified drawing of the two watch screens. Your numbers will be different.*
 
 **Step 1 - Developer options (once).** On the watch open *Settings > About watch > Software information* and tap *Software version* (Samsung) or *Build number* **7 times**, until it says developer mode is on.
+
+**Step 1b - Keep the watch awake (recommended).** A sleeping watch drops Wi-Fi and turns
+Wireless debugging off, and then the connection is lost in the middle of the work.
+To avoid that:
+
+1. In *Settings > Developer options*, turn on **Stay awake while charging**
+   (it is near the top of the list; on a Swedish watch it is called *Vaken vid laddning*).
+2. **Put the watch on its charger** while you work. The setting only works while it is charging.
 
 **Step 2 - Wireless debugging (every time).** Put the watch on the **same Wi-Fi** as your computer. Open *Settings > Developer options*, turn on *ADB debugging* and *Wireless debugging*, and accept the question. Tap *Wireless debugging* to open it. Under *IP address & port* you now see the **connection address**, for example:
 
@@ -238,6 +273,12 @@ docs/images/                      pictures for this README
 - Windows works through WSL only.
 
 ## FAQ
+
+**Do I need Watch Face Studio or Android Studio?**
+No. Neither is needed. The skill writes the watch face format directly and builds with Google's command-line tools, which `setup_sdk.sh` downloads for you.
+
+**The connection keeps dropping.**
+The watch went to sleep, which turns off Wi-Fi and Wireless debugging. Put it on the charger and turn on *Stay awake while charging* in Developer options, then turn Wireless debugging on again.
 
 **Do I need to know how to code?**
 No. You describe what you want and look at previews and screenshots. Knowing a little XML helps if you want to tweak things yourself.

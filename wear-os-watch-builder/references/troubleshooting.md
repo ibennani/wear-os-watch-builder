@@ -15,6 +15,7 @@
 | Watch face is all black / a color is black | In `extractColorFromColors` every color needs `#`. Check `adb logcat \| grep -i GradientUtil`. |
 | App: bottom of the screen cut off | Large font scale. Use a `ScrollView`, smaller paddings, `setIncludeFontPadding(false)`. |
 | App: location never appears | Permission denied, or indoors with GPS only. The template also listens to network/fused providers. |
+| Connection worked, then `Connection refused` | The watch slept and Wireless debugging turned off. Put the watch on its charger, turn on *Stay awake while charging* (Developer options), turn Wireless debugging on again, connect. |
 | `connect_watch.sh` finds nothing | Same Wi-Fi? Wireless debugging still on? Paired? Try `adb connect <ip:port>` from the watch screen. |
 | Pairing code rejected | It expired; tap Pair new device again and run the pair command immediately. |
 | Screenshot is black | The watch screen was off. Tap the watch and try again. |

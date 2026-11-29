@@ -26,6 +26,16 @@ On the watch: **Settings > About watch > Software information**. Tap **Software 
 (Samsung) or **Build number** (other brands) **7 times**, until the watch says developer
 mode is on. A new menu, **Developer options**, now appears at the bottom of Settings.
 
+## Step 1b. Keep the watch awake (recommended)
+
+When the watch goes to sleep it may turn off Wi-Fi, and Wireless debugging switches itself
+off. The connection is then lost in the middle of the work (adb says *Connection refused*).
+
+1. **Settings > Developer options > Stay awake while charging**: turn it on.
+   It is near the top of Developer options. On a Swedish watch it is called *Vaken vid laddning*.
+   (Technically: `adb shell settings get global stay_on_while_plugged_in` is not `0` when it is on.)
+2. **Put the watch on its charger** while you work. The setting only has an effect while charging.
+
 ## Step 2. Turn on Wireless debugging (every session)
 
 1. Make sure the watch is on the **same Wi-Fi network** as your computer.

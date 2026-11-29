@@ -6,7 +6,9 @@ description: Design, build and install custom watch faces (Watch Face Format) an
 # Wear OS Watch Builder
 
 Turn a plain description ("a big 24h clock with the date in yellow", "an app that shows
-where I am") into a signed APK running on the user's watch.
+where I am") into a signed APK running on the user's watch. No Watch Face Studio or
+Android Studio is needed: always build with the templates and scripts here, which already
+have the exact format (manifest, resource names, WFF schema) that the watch requires.
 
 Two kinds of output:
 
@@ -69,8 +71,10 @@ message names the line and what was expected.
 
 ### 6. Connect to the watch
 
-Ask the user to turn on **Wireless debugging** on the watch (Settings > Developer options)
-and to confirm. Do nothing on the watch before they confirm. Then:
+Ask the user to put the watch **on its charger**, check that **Stay awake while charging** is on
+(Settings > Developer options, near the top), turn on **Wireless debugging**, and confirm.
+A watch that falls asleep drops the connection. Do nothing on the watch before they confirm.
+Then:
 
 ```bash
 scripts/connect_watch.sh                                  # finds the watch with mDNS
