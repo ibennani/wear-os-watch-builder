@@ -93,6 +93,16 @@ The templates are simple on purpose. Here is what the skill can grow them into: 
 built step by step with Claude, from plain-language requests, and running every day on a
 Galaxy Watch.
 
+**On a real watch:**
+
+<p align="center">
+  <a href="docs/media/watch-demo.mp4"><img src="docs/images/watch-demo.gif" width="300" alt="Short film of the watch face on a Galaxy Watch on the wrist: the seconds ring fills up with a sparkle at its tip, fades out at second 0 and starts again"></a>
+</p>
+
+*Filmed on my wrist (this copy uses Swedish labels). [Watch the full video](docs/media/watch-demo.mp4) (11 s).*
+
+**Rendered with English labels:**
+
 <p align="center">
   <img src="docs/images/tydlig-face.png" width="300" alt="Watch face with a sky-blue background: Fri 20 Mar, Week 12, 12:21:44, 6,274 steps today, 74% battery, heart rate 77, partly cloudy 6 degrees">
   &nbsp;&nbsp;
