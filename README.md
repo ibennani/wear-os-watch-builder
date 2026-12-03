@@ -105,13 +105,13 @@ Galaxy Watch.
 
 **Screenshots from the watch, with English labels:**
 
-![Four screenshots of the watch face at 17:38 on Sunday 29 November, week 48: 5,241 steps today, 74% battery, heart rate 81, partly cloudy 2 degrees. The glowing seconds ring has reached second 10, 25, 40 and 55, with a sparkling star at its tip](docs/images/tydlig-screenshots.png)
+![Three screenshots of the watch face: at night, at golden hour and at midday, where the step goal is reached and the step count turns white](docs/images/tydlig-screenshots.png)
 
 **The background follows the sun.** The face works out the sun's height from the date, the
 time and your time zone, and colors the sky to match: night, blue hour, sunrise, golden hour,
 day and dusk. The date, seconds, step count and seconds ring take a pastel shade of the same sky.
 
-![The same watch face at eight times of one day, from a dark indigo night through purple, wine red and copper at sunrise to blue at midday and copper and plum at dusk](docs/images/tydlig-day.png)
+![The watch face in eight phases of the day: night, nautical twilight, blue hour, dusk, sun on the horizon, golden hour, morning / afternoon and the highest sun of the day](docs/images/tydlig-day.png)
 
 What else it does:
 
@@ -126,10 +126,9 @@ What else it does:
 Everything is plain Watch Face Format (XML), so it is battery friendly and needs no app running
 in the background.
 
-*The screenshots were taken on a Galaxy Watch (SM-L705F) with an English build of the face;
-the charging icon at the top shows because the watch was on its charger. The eight pictures of
-one day are rendered from the watch face's own design and color tables, for a day in Stockholm
-on 20 March. The copy on my wrist in the film uses Swedish labels.*
+*The three face pictures in the screenshot section are renders with English labels. The eight
+pictures of one day are renders from the watch face's own design and color tables, all at
+12:00, so the colors can be compared. The copy on my wrist in the film uses Swedish labels.*
 
 **Source code and download:** this watch face is called **Tydlig** and is published, with its
 Steps app, in its own repository:
