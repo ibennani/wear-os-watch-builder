@@ -126,9 +126,11 @@ What else it does:
 Everything is plain Watch Face Format (XML), so it is battery friendly and needs no app running
 in the background.
 
-*The three face pictures in the screenshot section are renders with English labels. The eight
-pictures of one day are renders from the watch face's own design and color tables, all at
-12:00, so the colors can be compared. The copy on my wrist in the film uses Swedish labels.*
+*The three face pictures in the screenshot section and the eight pictures of one day are
+screenshots from the watch, with English labels and fixed sample values; the system battery icon
+and the notification dot are removed. The eight pictures all show 12:00, so the colors can be
+compared: the background of each phase is the color the watch face calculates for that phase.
+The copy on my wrist in the film uses Swedish labels.*
 
 **Source code and download:** this watch face is called **Tydlig** and is published, with its
 Steps app, in its own repository:
