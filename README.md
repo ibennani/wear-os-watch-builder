@@ -5,10 +5,13 @@
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install-the-skill)
 [![Wear OS 6](https://img.shields.io/badge/Wear%20OS-6-4285F4.svg)](#what-you-need)
 [![Watch Face Format v4](https://img.shields.io/badge/Watch%20Face%20Format-v4-34A853.svg)](https://developer.android.com/training/wearables/wff)
+[![Mentioned in Awesome Wear OS](https://awesome.re/mentioned-badge.svg)](https://github.com/WearOSCommunity/awesome-wear-os)
 
 **Describe a watch face or a small app in plain words. Claude designs it, builds it and installs it on your Wear OS watch over Wi-Fi.**
 
 No Watch Face Studio. No Android Studio. No Gradle. No cable. Tested on a Samsung Galaxy Watch with Wear OS 6.
+
+Listed in [Awesome Wear OS](https://github.com/WearOSCommunity/awesome-wear-os), the community list of Wear OS tools and resources, under Tools > Watch Faces.
 
 ![A watch face and an app made with this skill](docs/images/hero.png)
 
