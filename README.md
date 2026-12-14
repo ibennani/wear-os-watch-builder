@@ -17,6 +17,12 @@ Listed in [Awesome Wear OS](https://github.com/WearOSCommunity/awesome-wear-os),
 
 *The two templates that come with the skill: a 24-hour digital watch face and a "where am I" app. (Previews of the templates.) Want to see what they can grow into? See the [showcase](#showcase-a-more-advanced-watch-face).*
 
+<p align="center">
+  <a href="docs/media/watch-demo.mp4"><img src="docs/images/watch-demo.gif" width="240" alt="Short film of a watch face made with this skill, on a Galaxy Watch on the wrist: the seconds ring fills up and starts again"></a>
+</p>
+
+*A watch face made with this skill, filmed on my wrist. More in the [showcase](#showcase-a-more-advanced-watch-face).*
+
 ---
 
 ## Contents
