@@ -391,6 +391,9 @@ has the full guide, a checklist and a mapping to the requirements.
 **Do I need Watch Face Studio or Android Studio?**
 No. Neither is needed. The skill writes the watch face format directly and builds with Google's command-line tools, which `setup_sdk.sh` downloads for you.
 
+**Does it work on a Pixel Watch or other non-Samsung watches?**
+Probably, but it is only tested on a Samsung Galaxy Watch so far. Watch faces need Wear OS 6; apps work on Wear OS 3 and newer. If you try it on another watch, please tell us with the *Watch compatibility report* issue form (see also [issue #2](https://github.com/ibennani/wear-os-watch-builder/issues/2)).
+
 **The connection keeps dropping.**
 The watch went to sleep, which turns off Wi-Fi and Wireless debugging. Put it on the charger and turn on *Stay awake while charging* in Developer options, then turn Wireless debugging on again.
 
