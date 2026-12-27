@@ -397,6 +397,12 @@ Probably, but it is only tested on a Samsung Galaxy Watch so far. Watch faces ne
 **The connection keeps dropping.**
 The watch went to sleep, which turns off Wi-Fi and Wireless debugging. Put it on the charger and turn on *Stay awake while charging* in Developer options, then turn Wireless debugging on again.
 
+**Is it free?**
+The skill is free and open source (MIT). The Android tools it downloads are free too. You need your own access to [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) (or claude.ai) to use it with Claude.
+
+**Can I use it without Claude?**
+Yes. The build and install scripts work on their own. See [Using the scripts without Claude](#using-the-scripts-without-claude).
+
 **Do I need to know how to code?**
 No. You describe what you want and look at previews and screenshots. Knowing a little XML helps if you want to tweak things yourself.
 
